@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Marielita ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Fondo con brillos */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+            z-index: 10;
+            border: 3px solid #fff;
+            position: relative;
+        }
+
+        h1 { color: #d63031; font-size: 24px; margin-bottom: 10px; }
+        p { color: #c0392b; font-size: 18px; font-weight: bold; margin-bottom: 25px; }
+
+        .contenedor-botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 130px;
+        }
+
+        .btn {
+            width: 160px;
+            padding: 15px 0;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        #btnSi {
+            background: #2ecc71;
+            color: white;
+            z-index: 12;
+        }
+
+        #btnNo {
+            background: #e74c3c;
+            color: white;
+            z-index: 11;
+        }
+
+        .elemento {
+            position: fixed;
+            bottom: -50px;
+            animation: volar linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes volar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="tarjeta">
+    <div id="contenido-original">
+        <h1>Marielita de mi corazón ❤️</h1>
+        <p>¿Quieres ser mi San Valentín?</p>
+        
+        <div class="contenedor-botones">
+            <button class="btn" id="btnSi" onclick="aceptar()">¡SÍ! 😍</button>
+            <button class="btn" id="btnNo" onmouseover="moverBoton()" onclick="moverBoton()">No 😢</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Lluvia de corazones mejorada
+    function crearElemento() {
+        const el = document.createElement("div");
+        el.className = "elemento";
+        const tipos = ["❤️", "💖", "💕", "🌸", "✨", "💝", "💘"];
+        el.innerHTML = tipos[Math.floor(Math.random() * tipos.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (Math.random() * 20 + 20) + "px";
+        const duracion = Math.random() * 3 + 3;
+        el.style.animationDuration = duracion + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), duracion * 1000);
+    }
+    
+    // Iniciar lluvia
+    setInterval(crearElemento, 200);
+
+    // Función para mover el botón NO
+    function moverBoton() {
+        const btnNo = document.getElementById("btnNo");
+        btnNo.style.position = "fixed";
+        const x = Math.random() * (window.innerWidth - 160);
+        const y = Math.random() * (window.innerHeight - 50);
+        btnNo.style.left = x + "px";
+        btnNo.style.top = y + "px";
+    }
+
+    // Función para el botón SI (La que cambia todo)
+    function aceptar() {
+        const tarjeta = document.getElementById("tarjeta");
+        // Cambiamos todo el diseño interno
+        tarjeta.innerHTML = `
+            <div style="animation: aparecer 0.5s ease-out;">
+                <h1 style="font-size: 32px; color: #ff4757;">¡SÍII! 💖</h1>
+                <p style="font-size: 20px;">¡Sabía que aceptarías!</p>
+                <p style="color: #d63031;">Eres lo mejor que me ha pasado.</p>
+                <div style="font-size: 80px; margin-top: 10px;">👩‍❤️‍👨</div>
+            </div>
+        `;
+        
+        // Intensificamos la lluvia de corazones
+        setInterval(crearElemento, 50);
+    }
+</script>
+
+</body>
+</html>
